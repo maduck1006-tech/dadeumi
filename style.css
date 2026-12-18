@@ -426,3 +426,12 @@ kbd {
   .strip-in { grid-template-columns: 1fr; }
 }
 @media (max-width: 960px) { .ht-bang { font-size: 30px; right: 110px; top: 120px; } }
+
+/* 직장 꽁트: 상대 속마음이 주인공. B는 다듬이가 출동한 뒤에 켜진다 */
+.actor .think small { display: block; font-size: 11.5px; font-weight: 700; color: #9a958b; margin-bottom: 2px; }
+.scene.a .actor .think { background: #fff; color: #d23b1f; font-size: 19px; font-weight: 900; letter-spacing: -.02em; max-width: 260px; }
+.scene.b .actor .think { color: #17884a; font-size: 17px; font-weight: 800; max-width: 260px; }
+.scene.b { transition: opacity .5s, filter .5s; }
+.skit:not(.reveal) .scene.b { opacity: .3; filter: grayscale(1); }
+.skit:not(.reveal) .scene.b::after { content: "다듬이를 쓰면…?"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 800; color: #555; background: rgba(255,255,255,.35); }
+.scene.a .actor.show .face { animation: shake .45s ease-in-out 3; }

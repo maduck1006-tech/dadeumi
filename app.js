@@ -10,42 +10,37 @@ const DADEUMI = {
 };
 
 // 직접 보기 예시. 결과 문장은 실제 다듬이(0.3.4)로 돌려 본 결과를 옮겼다.
-// 꽁트 대본. 각 장면은 A(쓰기 전)와 B(쓴 후)를 나란히 동시에 보여 준다.
-// 왜 동시에: 같은 상황에서 글만 바뀌면 반응이 어떻게 달라지는지 한눈에 비교되게.
-// 내 메시지의 B는 실제 다듬이 0.3.4 결과 그대로. 상대 반응·속마음은 꽁트용 대사.
+// 꽁트 대본 (직장 편). A(쓰기 전)를 먼저 보여 주고, 다듬이가 출동한 뒤 B(쓴 후)를 보여 준다.
+// 왜 상대 속마음: 내 글을 받은 사람이 속으로 무슨 생각을 하는지가 가장 무섭고, 가장 공감되기 때문.
+// 내 메시지의 B는 실제 다듬이 0.3.4 결과 그대로. 상대 답장·속마음은 꽁트용 대사.
 const DEMOS = [
-  { chip: "🏖️ 연차 말 꺼내기", sit: "연차 쓴다는 한 마디가 왜 이렇게 어려울까요", sub: "\"쓸게요\"는 너무 당당하고, \"써도 될까요\"는 너무 쭈굴하고",
-    key: ["option", "1"], room: "카카오톡 · 팀장님", me: "blue", other: "orange", who: "팀장님",
-    a: { msg: "팀장님 다음주 금욜 연차좀 쓸게요 일이 좀 생겨서요", face: "nervous", fx: "💦", think: "쓸게요…? 너무 당당한가?", oface: "grumpy", says: "음… 갑자기요?" },
-    b: { msg: "팀장님, 다음 주 금요일에 개인적인 일이 생겨 연차를 사용하고자 합니다. 부디 양해 부탁드리겠습니다.", face: "happy", fx: "✨", think: "휴, 이 정도면 됐다", oface: "happy", says: "네~ 푹 쉬고 오세요 👍" } },
-  { chip: "😱 보내고 보인 오타", sit: "꼭 보내고 나서야 보이는 '드릴께요'", sub: "팀장님 단톡이면 '삭제'도 못 누릅니다",
-    key: ["option", "M"], room: "카카오톡 · 기획팀 (5)", me: "pink", other: "orange", who: "팀장님",
-    a: { msg: "넵 확인했습니다 낼 오전중으로 수정해서 보내드릴께요 혹시 다른 수정사항 있으시면 말씀해주세여", face: "shock", fx: "😱", think: "드릴께요…? 읽음 4…", oface: "grumpy", says: "…네 (맞춤법은 좀…)" },
-    b: { msg: "넵 확인했습니다. 내일 오전 중으로 수정해서 보내드릴게요. 혹시 다른 수정 사항 있으시면 말씀해 주세요.", face: "happy", fx: "✨", think: "보내기 전에 고쳤다", oface: "happy", says: "네 좋습니다, 기다릴게요 👍" } },
-  { chip: "🙅 부탁 거절하기", sit: "거절은 해야 하는데, 사이는 나빠지기 싫을 때", sub: "썼다 지웠다만 20분째",
-    key: ["option", "6"], room: "Slack · 옆 팀 동료", me: "yellow", other: "purple", who: "옆 팀 지수님",
-    a: { msg: "죄송한데 이번주는 제 일도 밀려서 그거 못 도와드릴것 같아요", face: "nervous", fx: "💦", think: "서운해하면 어떡하지…", oface: "shock", says: "아… 넵 알겠습니다 😢" },
-    b: { msg: "항상 먼저 손 내밀어 주시고 협조해 주셔서 진심으로 감사드립니다. 저도 꼭 힘을 보태드리고 싶은 마음이지만, 부끄럽게도 이번 주는 제 업무가 많이 밀려 있어 온전히 집중해 도와드리기가 어려울 것 같습니다. 혹시 다음 주에 여유를 두고 함께 살펴보면 어떨까요?", face: "happy", fx: "😌", think: "거절했는데 사이가 더 좋아짐", oface: "happy", says: "바쁘신데 마음 써 주셔서 감사해요! 다음 주에 봬요 😊" } },
-  { chip: "💬 답장 뭐라 하지", sit: "읽은 지 10분째, 답장을 못 보내고 있어요", sub: "날짜 하나 말하는 건데 말투가 신경 쓰입니다",
-    key: ["option", "3"], intent: "💬 화요일 3시 가능", room: "카카오톡 · 민지 팀장", me: "blue", other: "pink", who: "민지 팀장",
-    a: { msg: "화요일 3시…요…? 아니 3시 괜찮…", face: "nervous", fx: "⌛", think: "뭐라고 쓰지… 벌써 10분째", oface: "grumpy", says: "혹시 확인하셨나요?" },
-    b: { msg: "민지 팀장님, 일정 확인해 주셔서 감사해요! 확인해 보니 화요일 오후 3시가 가장 좋을 것 같습니다. 이때로 진행해 주시면 감사하겠습니다!", face: "happy", fx: "✨", think: "한 줄 적었는데 답장 끝", oface: "happy", says: "좋아요! 화요일 3시로 잡을게요 🙌" } },
-  { chip: "🚬 아파트 단톡 민원", sit: "엘리베이터 담배 냄새, 단톡에 쓰려니 손이 떨려요", sub: "할 말은 해야 하는데 싸움은 나기 싫고",
-    key: ["option", "6"], room: "카카오톡 · 101동 입주민 (86)", me: "cream", other: "orange", who: "1203호",
-    a: { msg: "아파트 엘리베이터에 담배냄새 너무 심해요 제발 집안에서 피우지 마세요", face: "nervous", fx: "💦", think: "단톡 싸움 나면 어떡해…", oface: "grumpy", says: "💢 누가 피운다고 그래요? 증거 있어요?" },
-    b: { msg: "늘 쾌적하고 살기 좋은 아파트를 위해 배려해 주셔서 진심으로 감사드립니다. 우리 모두와 이웃들의 건강하고 상쾌한 공간을 위해, 집 안에서의 흡연을 조금만 양해하고 삼가 주실 수 있을까요? 함께해 주신다면 엘리베이터 공기가 한결 맑아져 모두가 더욱 기분 좋게 생활할 수 있을 것 같습니다.", face: "happy", fx: "🌿", think: "할 말 다 했는데 평화로움", oface: "happy", says: "저희 집도 더 조심할게요 🙏" } },
-  { chip: "🙇 실수 사과하기", sit: "파일을 잘못 보냈어요. 사과는 짧고 깔끔하게", sub: "'아 제가'로 시작하면 왠지 가벼워 보여서",
-    key: ["option", "1"], room: "메일 · 거래처 박 과장님", me: "purple", other: "blue", who: "박 과장님",
-    a: { msg: "아 제가 파일을 잘못 보냈네요 죄송해요 다시 보낼게요", face: "dizzy", fx: "🫠", think: "아 제가…라니 너무 가볍잖아", oface: "grumpy", says: "🤨 네…" },
-    b: { msg: "죄송합니다. 파일을 잘못 보내어 다시 발송해 드리겠습니다.", face: "happy", fx: "👌", think: "실수했어도 프로답게", oface: "happy", says: "네, 확인했습니다. 감사합니다 🙂" } },
-  { chip: "🌐 영어 메일 한 줄", sit: "영어 한 줄 쓰는데 번역기만 세 번 돌렸어요", sub: "문법보다 '이렇게 말해도 되나'가 더 걱정",
-    key: ["option", "4"], room: "Slack · Global team", me: "yellow", other: "blue", who: "Alex",
-    a: { msg: "다음 주 화요일 미팅 가능하신가요? 자료는 미리 공유드릴게요.", face: "dizzy", fx: "🌀", think: "available…? possible…? 뭐가 맞지", oface: "shock", says: "Sorry, I can't read Korean 😅" },
-    b: { msg: "Are you available for a meeting next Tuesday? I will share the materials in advance.", face: "happy", fx: "😎", think: "영어 메일 3초 컷", oface: "happy", says: "Sure, Tuesday works for me! 👍" } },
-  { chip: "🥰 칭찬 부풀리기", sit: "진심인데 '잘하셨어요'밖에 안 나올 때", sub: "마음은 기립 박수인데 손가락은 담백합니다",
-    key: ["option", "8"], room: "카카오톡 · 선배", me: "pink", other: "cream", who: "선배",
-    a: { msg: "선배 오늘 발표 진짜 잘하셨어요", face: "nervous", fx: "😶", think: "진심인데… 너무 밋밋한가", oface: "grumpy", says: "ㅇㅇ 고마워" },
-    b: { msg: "선배 오늘 발표 진짜 무슨 일이에요, 마이크 잡으시는 순간부터 강의실 공기 자체가 고급 학술 포럼으로 바뀌는 줄 알고 저 진짜 심장 부여잡았잖아요ㅠㅠ 목소리 톤부터 전달력까지 너무 완벽해서 듣는 내내 제 귀가 호강하다 못해 녹아내리는 줄 알았어요! 오늘 선배 발표 덕분에 제 하루 피로가 싹 날아가고 시력까지 절로 좋아진 기분이에요 진짜 최고셨어요!", face: "happy", fx: "🥰", think: "선배 하루를 내가 살렸다", oface: "happy", says: "ㅋㅋㅋㅋ 너 때문에 하루 종일 웃는다 🥹" } },
+  { chip: "📉 대표님께 보고 지연", sit: "대표님 보고서, 마감인데 아직 못 끝냈습니다", key: ["option", "1"], room: "카카오톡 · 대표님", other: "orange", who: "대표님",
+    a: { msg: "대표님 매출 보고서 아직 못했어요 내일 드릴게요", oface: "dizzy", fx: "💢", says: "…", think: "응 너 해고..!!" },
+    b: { msg: "대표님, 매출 보고서는 아직 마치지 못하여 내일 전달해 드리겠습니다.", oface: "happy", fx: "👍", says: "네, 내일 오전까지 부탁해요.", think: "솔직하고 일정도 확실하네. 믿음 간다" } },
+  { chip: "🏖️ 연차 말 꺼내기", sit: "연차 쓴다는 한 마디가 왜 이렇게 어려울까요", key: ["option", "1"], room: "카카오톡 · 팀장님", other: "orange", who: "팀장님",
+    a: { msg: "팀장님 다음주 금욜 연차좀 쓸게요 일이 좀 생겨서요", oface: "grumpy", fx: "🔥", says: "음… 갑자기요?", think: "쓸게요? 통보야? 월요일에 책상 빼 놔라" },
+    b: { msg: "팀장님, 다음 주 금요일에 개인적인 일이 생겨 연차를 사용하고자 합니다. 부디 양해 부탁드리겠습니다.", oface: "happy", fx: "😊", says: "네~ 푹 쉬고 오세요 👍", think: "예의 바르네. 푹 쉬고 와라" } },
+  { chip: "🕕 퇴근 직전 업무", sit: "6시 1분 전, 새 업무가 떨어졌습니다", key: ["option", "6"], room: "Slack · 김 팀장", other: "purple", who: "김 팀장",
+    a: { msg: "지금 6시인데요 이건 내일 할게요", oface: "grumpy", fx: "📝", says: "아… 네.", think: "칼퇴 선언? 이번 인사고과 기대해라" },
+    b: { msg: "오늘도 애써 주셔서 감사합니다. 벌써 6시가 되었는데, 더 꼼꼼하고 완성도 있게 진행할 수 있도록 이 일은 내일 이어서 마무리해도 괜찮을까요?", oface: "happy", fx: "🌇", says: "그럼요! 내일 해도 충분해요. 수고했어요", think: "완성도까지 챙기네. 센스 있다" } },
+  { chip: "😱 단톡 오타", sit: "팀장님 포함 5명 단톡, 보내고 나서야 보인 '드릴께요'", key: ["option", "M"], room: "카카오톡 · 기획팀 (5)", other: "orange", who: "팀장님",
+    a: { msg: "넵 확인했습니다 낼 오전중으로 수정해서 보내드릴께요 혹시 다른 수정사항 있으시면 말씀해주세여", oface: "shock", fx: "🤦", says: "…네", think: "드릴께요…? 보고서도 이 수준이겠지" },
+    b: { msg: "넵 확인했습니다. 내일 오전 중으로 수정해서 보내드릴게요. 혹시 다른 수정 사항 있으시면 말씀해 주세요.", oface: "happy", fx: "✨", says: "네 좋습니다, 기다릴게요 👍", think: "꼼꼼하네. 다음 보고도 맡겨야지" } },
+  { chip: "🙅 옆 팀 부탁 거절", sit: "거절은 해야 하는데, 사이는 나빠지기 싫을 때", key: ["option", "6"], room: "Slack · 옆 팀 지수님", other: "purple", who: "지수님",
+    a: { msg: "죄송한데 이번주는 제 일도 밀려서 그거 못 도와드릴것 같아요", oface: "grumpy", fx: "🧊", says: "아… 넵 알겠습니다", think: "기억해 둔다. 다시는 너 안 도와줌" },
+    b: { msg: "항상 먼저 손 내밀어 주시고 협조해 주셔서 진심으로 감사드립니다. 저도 꼭 힘을 보태드리고 싶은 마음이지만, 부끄럽게도 이번 주는 제 업무가 많이 밀려 있어 온전히 집중해 도와드리기가 어려울 것 같습니다. 혹시 다음 주에 여유를 두고 함께 살펴보면 어떨까요?", oface: "happy", fx: "🍚", says: "바쁘신데 마음 써 주셔서 감사해요! 다음 주에 봬요 😊", think: "거절당했는데 기분이 좋네? 밥 한번 사야지" } },
+  { chip: "🙇 거래처 실수 사과", sit: "거래처에 파일을 잘못 보냈습니다", key: ["option", "1"], room: "메일 · 거래처 박 과장님", other: "blue", who: "박 과장님",
+    a: { msg: "아 제가 파일을 잘못 보냈네요 죄송해요 다시 보낼게요", oface: "grumpy", fx: "📉", says: "네…", think: "이 회사랑 계약, 다시 생각해 봐야겠다" },
+    b: { msg: "죄송합니다. 파일을 잘못 보내어 다시 발송해 드리겠습니다.", oface: "happy", fx: "🤝", says: "네, 확인했습니다. 감사합니다 🙂", think: "실수해도 대처가 프로네" } },
+  { chip: "💬 읽고 답 못 한 10분", sit: "팀장님 카톡, 읽은 지 10분째 답장을 못 보내고 있어요", key: ["option", "3"], intent: "💬 화요일 3시 가능", room: "카카오톡 · 민지 팀장", other: "pink", who: "민지 팀장",
+    a: { msg: "화요일 3시…요…? 아니 3시 괜찮…", oface: "grumpy", fx: "⌛", says: "혹시 확인하셨나요?", think: "읽씹 10분째… 나 무시하나?" },
+    b: { msg: "민지 팀장님, 일정 확인해 주셔서 감사해요! 확인해 보니 화요일 오후 3시가 가장 좋을 것 같습니다. 이때로 진행해 주시면 감사하겠습니다!", oface: "happy", fx: "🙌", says: "좋아요! 화요일 3시로 잡을게요", think: "답장 빠르고 깔끔하다. 일 잘하네" } },
+  { chip: "🌐 해외 본사 메일", sit: "본사 Alex에게 영어로 미팅을 잡아야 합니다", key: ["option", "4"], room: "Slack · Global team", other: "blue", who: "Alex",
+    a: { msg: "다음 주 화요일 미팅 가능하신가요? 자료는 미리 공유드릴게요.", oface: "shock", fx: "❓", says: "Sorry, I can't read Korean 😅", think: "Is this… a hacker?" },
+    b: { msg: "Are you available for a meeting next Tuesday? I will share the materials in advance.", oface: "happy", fx: "🌍", says: "Sure, Tuesday works for me! 👍", think: "Wow, so professional!" } },
+  { chip: "🥰 선배 발표 칭찬", sit: "진심인데 '잘하셨어요'밖에 안 나올 때", key: ["option", "8"], room: "카카오톡 · 선배", other: "cream", who: "선배",
+    a: { msg: "선배 오늘 발표 진짜 잘하셨어요", oface: "grumpy", fx: "😶", says: "ㅇㅇ 고마워", think: "영혼 1도 없네" },
+    b: { msg: "선배 오늘 발표 진짜 무슨 일이에요, 마이크 잡으시는 순간부터 강의실 공기 자체가 고급 학술 포럼으로 바뀌는 줄 알고 저 진짜 심장 부여잡았잖아요ㅠㅠ 목소리 톤부터 전달력까지 너무 완벽해서 듣는 내내 제 귀가 호강하다 못해 녹아내리는 줄 알았어요! 오늘 선배 발표 덕분에 제 하루 피로가 싹 날아가고 시력까지 절로 좋아진 기분이에요 진짜 최고셨어요!", oface: "happy", fx: "🥹", says: "ㅋㅋㅋㅋ 너 때문에 하루 종일 웃는다", think: "이 후배는 평생 챙긴다" } },
 ];
 
 // 기본 유형 10개 (앱의 기본 유형과 같은 순서·단축키)
@@ -123,9 +118,9 @@ function fill(scene, d, side) {
   $(".say.other .bub", el).textContent = p.says;
   $(".say.other .who", el).textContent = d.who;
   $(".av", el).src = `img/k/${d.other}-${p.oface}.png`;
-  $(".face", el).src = `img/k/${d.me}-${p.face}.png`;
+  $(".face", el).src = `img/k/${d.other}-${p.oface}.png`;
   $(".fx", el).textContent = p.fx;
-  $(".think", el).textContent = p.think;
+  $(".think", el).innerHTML = `<small>${esc(d.who)} 속마음</small>${esc(p.think)}`;
   $$(".say, .actor", el).forEach(x => x.classList.remove("show"));
   return el;
 }
@@ -133,20 +128,24 @@ function fill(scene, d, side) {
 async function play(i) {
   const token = ++run, d = DEMOS[i];
   $$("button", chips).forEach((b, j) => b.classList.toggle("on", j === i));
-  $("#sit-title").textContent = d.sit; $("#sit-sub").textContent = d.sub;
+  $("#sit-title").textContent = d.sit; $("#sit-sub").textContent = "";
   $("#chip-note").textContent = "";
-  skit.classList.remove("go");
+  skit.classList.remove("go", "reveal");
   const A = fill(skit, d, "a"), B = fill(skit, d, "b");
   $(".mid-keys", skit).innerHTML = d.key.map(k => `<kbd>${MODK(k)}</kbd>`).join("<span>+</span>");
   $(".intent", skit).textContent = d.intent || "";
   const step = async (ms, fn) => { await sleep(ms); if (token !== run) throw 0; fn(); };
   try {
-    // A와 B를 같은 박자로 나란히: 내 메시지 → 속마음 → 상대 반응
-    await step(250, () => { $(".say.me", A).classList.add("show"); $(".say.me", B).classList.add("show"); });
-    await step(500, () => skit.classList.add("go"));
-    await step(500, () => { $(".actor", A).classList.add("show"); $(".actor", B).classList.add("show"); });
-    await step(900, () => { $(".say.other", A).classList.add("show"); $(".say.other", B).classList.add("show"); });
-    await step(Math.min(9000, 4500 + d.b.msg.length * 25), () => { if (auto) play((i + 1) % DEMOS.length); });
+    // A 먼저: 내 메시지 → 상대 답장 → 상대 속마음(극단)
+    await step(250, () => $(".say.me", A).classList.add("show"));
+    await step(700, () => $(".say.other", A).classList.add("show"));
+    await step(600, () => $(".actor", A).classList.add("show"));
+    // 다듬이 출동 → B
+    await step(1900, () => skit.classList.add("go"));
+    await step(1200, () => { skit.classList.add("reveal"); $(".say.me", B).classList.add("show"); });
+    await step(700, () => $(".say.other", B).classList.add("show"));
+    await step(600, () => $(".actor", B).classList.add("show"));
+    await step(Math.min(8000, 4000 + d.b.msg.length * 20), () => { if (auto) play((i + 1) % DEMOS.length); });
   } catch {}
 }
 chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) play(+b.dataset.i); });
