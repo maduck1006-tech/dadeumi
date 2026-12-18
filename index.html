@@ -58,6 +58,43 @@
 </section>
 
 
+<!-- 1-2. 이런 적 있죠? (공감 사례): 왜: 기능 설명보다 "나도 이런 적 있는데"가 먼저 와야 체험해 볼 마음이 생긴다.
+     한 번에 하나씩, 쓰기 전 글이 단축키 한 번에 바뀌는 모습을 보여 준다. 바뀐 문장은 전부 실제 다듬이 0.3.4 결과 그대로다. -->
+<section class="cases">
+  <p class="eyebrow">이런 적 있죠?</p>
+  <h2>같은 말인데,<br>받는 사람 속마음은 이렇게 다릅니다</h2>
+  <div class="chips" id="chips"></div>
+  <div class="sit"><b id="sit-title"></b><span id="sit-sub"></span></div>
+  <!-- 꽁트: A(쓰기 전) → 다듬이 등장 → B(쓴 후). 왜: 기능 설명보다 "내가 겪은 장면"이 먼저 와야 공감한다.
+       캐릭터 표정은 앱 캐릭터를 같은 3D로 렌더한 것(scripts/buddy3d still … nervous|shock|grumpy|failed|done). -->
+  <div class="skit" id="skit">
+    <div class="scene a">
+      <span class="tag">😰 다듬이 쓰기 전</span>
+      <div class="room"><b class="room-name"></b>
+        <div class="say me"><p class="bub"></p></div>
+        <div class="say other"><img class="av" alt=""><div><small class="who"></small><p class="bub"></p></div></div>
+      </div>
+      <div class="actor"><div class="think"></div><img class="face" alt=""><span class="fx"></span></div>
+    </div>
+    <div class="mid">
+      <div class="call">다듬이 출동!</div>
+      <img class="dd" src="img/k/green-work.png" alt="다듬이">
+      <div class="mid-keys"></div>
+      <div class="intent"></div>
+      <span class="arrow">→</span>
+    </div>
+    <div class="scene b">
+      <span class="tag">😊 다듬이 쓴 후</span>
+      <div class="room"><b class="room-name"></b>
+        <div class="say me"><p class="bub"></p></div>
+        <div class="say other"><img class="av" alt=""><div><small class="who"></small><p class="bub"></p></div></div>
+      </div>
+      <div class="actor"><div class="think"></div><img class="face" alt=""><span class="fx"></span></div>
+    </div>
+  </div>
+  <p class="chip-note" id="chip-note"></p>
+</section>
+
 <!-- 1-1. 이렇게 씁니다: 스크롤을 내리면 ① 커서가 드래그 → ② option+M 키가 눌림 → ③ 다듬이가 방망이로 탕탕 → ④ 구겨진 글이 펴지며 바뀜.
      왜: "그 자리에서 바뀐다"와 "다듬잇방망이로 두드려 편다"(이름의 뜻)를 한 장면에 보여 주려고. 보는 사람이 스크롤로 속도를 정한다. -->
 <section class="howto" id="howto">
@@ -104,43 +141,6 @@
       <div class="mini"><p><ins>될까요? 보내드릴게요.</ins></p></div>
       <img src="img/k/green-happy.png" alt=""><b>짠!</b><small>그 자리에서 바뀝니다</small></div>
   </div>
-</section>
-
-<!-- 1-2. 이런 적 있죠? (공감 사례): 왜: 기능 설명보다 "나도 이런 적 있는데"가 먼저 와야 체험해 볼 마음이 생긴다.
-     한 번에 하나씩, 쓰기 전 글이 단축키 한 번에 바뀌는 모습을 보여 준다. 바뀐 문장은 전부 실제 다듬이 0.3.4 결과 그대로다. -->
-<section class="cases">
-  <p class="eyebrow">이런 적 있죠?</p>
-  <h2>같은 말인데,<br>받는 사람 속마음은 이렇게 다릅니다</h2>
-  <div class="chips" id="chips"></div>
-  <div class="sit"><b id="sit-title"></b><span id="sit-sub"></span></div>
-  <!-- 꽁트: A(쓰기 전) → 다듬이 등장 → B(쓴 후). 왜: 기능 설명보다 "내가 겪은 장면"이 먼저 와야 공감한다.
-       캐릭터 표정은 앱 캐릭터를 같은 3D로 렌더한 것(scripts/buddy3d still … nervous|shock|grumpy|failed|done). -->
-  <div class="skit" id="skit">
-    <div class="scene a">
-      <span class="tag">😰 다듬이 쓰기 전</span>
-      <div class="room"><b class="room-name"></b>
-        <div class="say me"><p class="bub"></p></div>
-        <div class="say other"><img class="av" alt=""><div><small class="who"></small><p class="bub"></p></div></div>
-      </div>
-      <div class="actor"><div class="think"></div><img class="face" alt=""><span class="fx"></span></div>
-    </div>
-    <div class="mid">
-      <div class="call">다듬이 출동!</div>
-      <img class="dd" src="img/k/green-work.png" alt="다듬이">
-      <div class="mid-keys"></div>
-      <div class="intent"></div>
-      <span class="arrow">→</span>
-    </div>
-    <div class="scene b">
-      <span class="tag">😊 다듬이 쓴 후</span>
-      <div class="room"><b class="room-name"></b>
-        <div class="say me"><p class="bub"></p></div>
-        <div class="say other"><img class="av" alt=""><div><small class="who"></small><p class="bub"></p></div></div>
-      </div>
-      <div class="actor"><div class="think"></div><img class="face" alt=""><span class="fx"></span></div>
-    </div>
-  </div>
-  <p class="chip-note" id="chip-note"></p>
 </section>
 
 <!-- 1-3. 직접 해 보기 -->
