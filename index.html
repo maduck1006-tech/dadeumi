@@ -58,6 +58,54 @@
 </section>
 
 
+<!-- 1-1. 이렇게 씁니다: 스크롤을 내리면 ① 커서가 드래그 → ② option+M 키가 눌림 → ③ 다듬이가 방망이로 탕탕 → ④ 구겨진 글이 펴지며 바뀜.
+     왜: "그 자리에서 바뀐다"와 "다듬잇방망이로 두드려 편다"(이름의 뜻)를 한 장면에 보여 주려고. 보는 사람이 스크롤로 속도를 정한다. -->
+<section class="howto" id="howto">
+  <svg width="0" height="0" style="position:absolute"><filter id="crumple"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4"/><feDisplacementMap id="crumple-map" in="SourceGraphic" scale="7"/></filter></svg>
+  <div class="ht-sticky">
+    <div class="ht-copy">
+      <p class="eyebrow">이렇게 씁니다</p>
+      <h2>드래그, 단축키,<br>끝.</h2>
+      <ol class="ht-steps" id="ht-steps">
+        <li><b>1</b><span>고칠 글을 드래그해요</span></li>
+        <li><b>2</b><span><kbd class="mod">option</kbd> + <kbd>M</kbd>을 눌러요</span></li>
+        <li><b>3</b><span>다듬이가 탕탕 두드려 펴요</span></li>
+        <li><b>4</b><span>그 자리에서 바뀌면 끝</span></li>
+      </ol>
+      <p class="ht-tip">복사·붙여넣기 없이. 카톡·메일·노션, 글을 고를 수 있는 곳 어디서나.</p>
+    </div>
+    <div class="ht-stage" id="ht-stage">
+      <div class="ht-win">
+        <div class="win-bar"><i></i><i></i><i></i><span>카카오톡 · 팀장님</span></div>
+        <div class="ht-chat">
+          <div class="msg in"><b>팀장님</b><span>내일 회의 자료 준비 부탁해요 🙏</span></div>
+        </div>
+        <div class="ht-input"><p id="ht-text"></p><span class="ht-send">전송</span></div>
+        <img class="ht-dd" id="ht-dd" src="img/k/green-work.png" alt="다듬이">
+        <span class="ht-bang" id="ht-bang">탕!</span>
+      </div>
+      <div class="ht-kb" id="ht-kb"></div>
+      <svg class="cur" id="ht-cur" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 2l15 11.5-6.6.9 3.9 7.4-2.7 1.4-3.9-7.5L4 20z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div class="ht-scrollhint">⌄ 천천히 내려 보세요</div>
+</section>
+
+<!-- 1-1b. 3컷 요약: 움직임 없이 한눈에. 공유 이미지로도 쓸 수 있게 -->
+<section class="strip">
+  <div class="strip-in">
+    <div class="cut"><span class="no">1</span>
+      <div class="mini"><p><mark>될까여? 보내드릴께요</mark></p><svg class="cur" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 2l15 11.5-6.6.9 3.9 7.4-2.7 1.4-3.9-7.5L4 20z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <img src="img/k/green-nervous.png" alt=""><b>드래그</b><small>고칠 글을 고르고</small></div>
+    <div class="cut"><span class="no">2</span>
+      <div class="mini kc"><kbd class="mod">option</kbd><em>+</em><kbd>M</kbd></div>
+      <img src="img/k/green-work.png" alt="" class="hit"><b>탕탕</b><small>단축키를 누르면</small></div>
+    <div class="cut"><span class="no">3</span>
+      <div class="mini"><p><ins>될까요? 보내드릴게요.</ins></p></div>
+      <img src="img/k/green-happy.png" alt=""><b>짠!</b><small>그 자리에서 바뀝니다</small></div>
+  </div>
+</section>
+
 <!-- 1-2. 이런 적 있죠? (공감 사례): 왜: 기능 설명보다 "나도 이런 적 있는데"가 먼저 와야 체험해 볼 마음이 생긴다.
      한 번에 하나씩, 쓰기 전 글이 단축키 한 번에 바뀌는 모습을 보여 준다. 바뀐 문장은 전부 실제 다듬이 0.3.4 결과 그대로다. -->
 <section class="cases">
@@ -130,24 +178,6 @@
 
 <!-- 3. 이렇게 씁니다 -->
 <section class="how">
-  <div class="how-grid">
-    <div class="how-card">
-      <span class="num">1</span>
-      <h3>글을 드래그해요</h3>
-      <p>카카오톡, 메일, Slack, 노션, 브라우저. 글을 고를 수 있는 곳이면 어디서나 됩니다. 고르면 바로 위에 버튼 줄이 뜹니다.</p>
-    </div>
-    <div class="how-card">
-      <span class="num">2</span>
-      <h3>단축키를 눌러요</h3>
-      <p><kbd>option</kbd> + <kbd>M</kbd> 맞춤법, <kbd>1</kbd> 정중체, <kbd>3</kbd> 답장 쓰기… 번호만 기억하면 됩니다. 버튼을 눌러도 됩니다.</p>
-    </div>
-    <div class="how-card">
-      <span class="num">3</span>
-      <h3>그 자리에서 바뀌어요</h3>
-      <p>복사해서 붙여 넣을 필요가 없습니다. 마음에 안 들면 <kbd>option</kbd> + <kbd>Z</kbd> 한 번으로 원래 글로 돌아갑니다.</p>
-    </div>
-  </div>
-
   <div class="types">
     <h3>단축키 10개, 말투 10가지</h3>
     <ul id="types"></ul>

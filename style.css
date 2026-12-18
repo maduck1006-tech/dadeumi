@@ -357,3 +357,72 @@ kbd {
   .mid .dd { width: 96px; }
   .mid .arrow { rotate: 90deg; }
 }
+
+/* ── 이렇게 씁니다 (스크롤 무대) ── */
+.howto { position: relative; height: 420vh; }
+.ht-sticky { position: sticky; top: 0; height: 100vh; max-width: 1180px; margin: 0 auto; padding: 80px 32px 30px; display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: center; }
+.ht-copy h2 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1.2; letter-spacing: -.04em; font-weight: 800; }
+.ht-steps { list-style: none; margin-top: 30px; display: flex; flex-direction: column; gap: 10px; }
+.ht-steps li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; font-size: 17px; font-weight: 700; color: #b3b0a8; transition: .3s; }
+.ht-steps li b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #ecebe6; color: #fff; font-size: 14px; flex: none; transition: .3s; }
+.ht-steps li.on { background: #f3faf5; color: var(--ink); }
+.ht-steps li.on b, .ht-steps li.past b { background: var(--green); }
+.ht-steps li.past { color: #6b6f6b; }
+.ht-steps kbd { font-size: 13px; }
+.ht-tip { margin-top: 22px; color: var(--sub); font-weight: 600; font-size: 14.5px; line-height: 1.6; }
+.ht-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.ht-win { position: relative; width: min(680px, 100%); border-radius: 18px; background: #b2c7d9; box-shadow: 0 40px 80px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.06); overflow: visible; }
+.ht-win .win-bar { border-radius: 18px 18px 0 0; }
+.ht-chat { padding: 18px 16px 90px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.ht-input { position: relative; background: #fff; border-radius: 0 0 18px 18px; padding: 20px 90px 22px 22px; min-height: 130px; }
+#ht-text { font-size: 22px; line-height: 1.65; font-weight: 500; transition: transform .4s; }
+#ht-text .c.sel { background: rgba(58,120,242,.28); }
+#ht-text.after { color: var(--ink); }
+#ht-text.after span { background: var(--mint); border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ht-send { position: absolute; right: 14px; bottom: 16px; background: #fee500; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+.ht-dd { position: absolute; width: 190px; right: -50px; top: 110px; z-index: 5; opacity: 0; pointer-events: none; transform-origin: 70% 80%; filter: drop-shadow(0 18px 22px rgba(0,0,0,.18)); }
+.ht-bang { position: absolute; right: 170px; top: 150px; z-index: 6; font-size: 44px; font-weight: 900; color: #ff6a3d; -webkit-text-stroke: 1.5px #fff; letter-spacing: -.03em; opacity: 0; transform: scale(.6) rotate(-10deg); transition: opacity .1s, transform .15s; }
+.ht-bang.on { opacity: 1; transform: scale(1.1) rotate(-10deg); }
+.cur { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; transition: opacity .2s; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+.ht-kb { display: grid; gap: 6px; padding: 14px; border-radius: 20px; background: #e9e7e1; box-shadow: inset 0 -3px 0 rgba(0,0,0,.06); }
+.ht-kb .row { display: flex; gap: 6px; justify-content: center; }
+.ht-kb span { height: 44px; min-width: 44px; border-radius: 8px; background: #fbfaf7; box-shadow: 0 3px 0 #cfccc3; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; color: #b9b6ae; transition: transform .08s, box-shadow .08s, background .15s, color .15s; }
+.ht-kb span.w2 { min-width: 74px; } .ht-kb span.sp { min-width: 240px; }
+.ht-kb span.hot { color: var(--ink); font-size: 15px; box-shadow: 0 3px 0 #cfccc3, 0 0 0 2px var(--green); }
+.ht-kb span.down { transform: translateY(3px); box-shadow: 0 0 0 #cfccc3; background: #dff3e6; color: var(--green); }
+.ht-scrollhint { position: absolute; left: 50%; bottom: 3vh; translate: -50% 0; color: #a8a49b; font-weight: 700; font-size: 14px; }
+
+/* 3컷 */
+.strip { padding: 30px 24px 40px; }
+.strip-in { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cut { position: relative; background: #f7f5f0; border-radius: 26px; padding: 22px 18px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cut .no { position: absolute; left: 16px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+.cut .mini { position: relative; height: 70px; display: flex; align-items: center; justify-content: center; }
+.cut .mini p { background: #fff; border-radius: 12px; padding: 9px 12px; font-size: 15px; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,.06); }
+.cut .mini mark { background: rgba(58,120,242,.25); }
+.cut .mini ins { text-decoration: none; background: var(--mint); }
+.cut .mini .cur { left: auto; right: -6px; top: 38px; }
+.cut .mini.kc kbd { font-size: 20px; padding: .35em .6em; }
+.cut .mini.kc em { font-style: normal; margin: 0 8px; font-weight: 800; }
+.cut img { width: 110px; margin-top: 4px; }
+.cut img.hit { rotate: -14deg; }
+.cut b { font-size: 22px; letter-spacing: -.03em; }
+.cut small { color: var(--sub); font-weight: 600; }
+
+@media (max-width: 960px) {
+  .howto { height: 380vh; }
+  .ht-sticky { grid-template-columns: 1fr; gap: 14px; padding: 70px 16px 16px; align-content: start; }
+  .ht-copy { text-align: center; }
+  .ht-copy h2 { font-size: 28px; } .ht-copy h2 br, .ht-copy .eyebrow, .ht-tip { display: none; }
+  .ht-steps { margin-top: 10px; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  .ht-steps li { padding: 6px 10px; font-size: 13px; gap: 6px; }
+  .ht-steps li:not(.on) span { display: none; }
+  .ht-steps li b { width: 22px; height: 22px; font-size: 12px; }
+  #ht-text { font-size: 16px; }
+  .ht-chat { padding-bottom: 40px; }
+  .ht-dd { width: 110px; right: -10px; }
+  .ht-kb { padding: 8px; gap: 4px; } .ht-kb .row { gap: 4px; }
+  .ht-kb span { height: 30px; min-width: 26px; font-size: 10px; } .ht-kb span.w2 { min-width: 44px; } .ht-kb span.sp { min-width: 100px; }
+  .strip-in { grid-template-columns: 1fr; }
+}
+@media (max-width: 960px) { .ht-bang { font-size: 30px; right: 110px; top: 120px; } }

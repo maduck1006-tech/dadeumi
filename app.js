@@ -261,3 +261,77 @@ tText.addEventListener("input", () => {
   if (!tKnown()) tMsg.innerHTML = `직접 쓴 글은 체험에서 바뀌지 않아요. <button id="try-reset">예시로 돌아가기</button>`, $("#try-reset").onclick = () => tLoad(tSample);
 });
 tLoad(0);
+
+// ── 이렇게 씁니다: 스크롤 진행도(0~1)에 따라 장면을 정한다 ──
+// 0~.18 커서가 글 앞으로 · .18~.4 드래그 · .4~.56 option+M · .56~.82 다듬이가 탕탕(구김이 펴짐) · .82~1 바뀐 글
+(() => {
+  const sec = $("#howto"); if (!sec) return;
+  const BEFORE = "팀장님 내일 회의 몇시에 하는지 여쭤봐도 될까여? 자료는 낼까지 보내드릴께요";
+  const AFTER = "팀장님, 내일 회의 몇 시에 하는지 여쭤봐도 될까요? 자료는 내일까지 보내드릴게요."; // 실제 다듬이 결과
+  const text = $("#ht-text"), stage = $("#ht-stage"), cur = $("#ht-cur"), dd = $("#ht-dd"), bang = $("#ht-bang"), map = $("#crumple-map");
+  const steps = $$("#ht-steps li");
+  const mod = isMac ? "option" : "Alt";
+  // 키보드 (option과 M만 글자를 진하게)
+  const rows = [["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L"],["Z","X","C","V","B","N","M"],
+    [["fn"],["control","w2"],[mod,"w2 hot","opt"],[isMac ? "command" : "Win","w2"],["","sp"],[isMac ? "command" : "Alt","w2"]]];
+  $("#ht-kb").innerHTML = rows.map(r => `<div class="row">${r.map(k => Array.isArray(k)
+    ? `<span class="${k[1] || ""}" ${k[2] ? 'data-k="opt"' : ""}>${k[0]}</span>`
+    : `<span class="${k === "M" ? "hot" : ""}" ${k === "M" ? 'data-k="m"' : ""}>${k}</span>`).join("")}</div>`).join("");
+  const kOpt = $('[data-k="opt"]'), kM = $('[data-k="m"]');
+  const chars = () => $$(".c", text);
+  const setBefore = () => { text.className = ""; text.innerHTML = [...BEFORE].map(c => `<span class="c">${esc(c)}</span>`).join(""); };
+  let mode = "";
+  const lerp = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+  const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+
+  function frame() {
+    const r = sec.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+    const step = p < .4 ? 0 : p < .56 ? 1 : p < .82 ? 2 : 3;
+    steps.forEach((li, i) => { li.classList.toggle("on", i === step); li.classList.toggle("past", i < step); });
+
+    if (p < .82 && mode !== "before") { setBefore(); mode = "before"; }
+    if (p >= .82 && mode !== "after") { text.className = "after"; text.innerHTML = `<span>${esc(AFTER)}</span>`; mode = "after"; }
+
+    // 구김: 처음엔 구겨져 있다가 탕탕 맞을 때마다 펴진다
+    const hitP = seg(p, .6, .8), hits = Math.floor(hitP * 3 + .001);
+    const crumple = p >= .82 ? 0 : 7 * (1 - Math.min(hits, 3) / 3);
+    map.setAttribute("scale", crumple.toFixed(2));
+    text.style.filter = crumple > 0.1 ? "url(#crumple)" : "none";
+    text.style.transform = p >= .82 ? "none" : `rotate(${(-1.2 * crumple / 7).toFixed(2)}deg)`;
+
+    // 커서 + 드래그
+    const cs = chars(), sr = stage.getBoundingClientRect();
+    const n = mode === "before" ? Math.round(seg(p, .18, .4) * cs.length) : 0;
+    cs.forEach((c, i) => c.classList.toggle("sel", i < n));
+    if (cs.length) {
+      const first = cs[0].getBoundingClientRect(), target = cs[Math.max(0, n - 1)].getBoundingClientRect();
+      let x, y;
+      if (p < .18) { const t = seg(p, .02, .18); x = lerp(sr.width * .85, first.left - sr.left - 2, t); y = lerp(sr.height * .15, first.top - sr.top + 4, t); }
+      else { x = (n ? target.right : first.left) - sr.left - 2; y = (n ? target.top : first.top) - sr.top + 4; }
+      cur.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    cur.style.opacity = p < .5 ? 1 : 0;
+
+    // 키 누르기
+    kOpt.classList.toggle("down", p > .43 && p < .6);
+    kM.classList.toggle("down", p > .48 && p < .6);
+
+    // 다듬이 등장 → 탕탕 → 기뻐하기
+    if (p < .54) { dd.style.opacity = 0; }
+    else {
+      const fly = seg(p, .54, .6);
+      dd.style.opacity = 1;
+      dd.src = p >= .82 ? "img/k/green-happy.png" : "img/k/green-work.png";
+      const frac = (hitP * 3) % 1;
+      const swing = p >= .6 && p < .8 ? Math.sin(Math.PI * frac) : 0;
+      dd.style.transform = `translate(${lerp(160, 0, fly)}px, ${lerp(-120, 0, fly) + swing * 18}px) rotate(${(-28 * swing).toFixed(1)}deg)`;
+      bang.classList.toggle("on", p >= .6 && p < .8 && frac > .35 && frac < .75);
+    }
+  }
+  setBefore(); mode = "before";
+  let raf = 0;
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); }, { passive: true });
+  addEventListener("resize", frame);
+  frame();
+})();
